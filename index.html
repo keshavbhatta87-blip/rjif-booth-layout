@@ -464,7 +464,6 @@ footer p{color:var(--hero-muted);font-size:14px}
           <span class="k"><i class="sw booked"></i>Booked (company name shown)</span>
           <span class="k"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M5 11V2M1.8 5L5 1.6 8.2 5" fill="none" stroke="var(--ok)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Entry</span>
           <span class="k"><svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M5 1v9M1.8 7L5 10.4 8.2 7" fill="none" stroke="var(--red)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Exit</span>
-          <span class="k"><svg width="12" height="12" viewBox="0 0 10 10" aria-hidden="true"><path class="star" d="M5 .6l1.3 2.7 3 .4-2.2 2 .6 3L5 7.3 2.3 8.7l.6-3L.7 3.7l3-.4z"/></svg>Recommended</span>
           <span class="k"><i class="sw" style="background:var(--red);height:3px;border:0"></i>Doors</span>
           <span style="margin-left:auto">Tentative layout · Rajhans Audio Visual</span>
         </div>
@@ -514,7 +513,7 @@ add('PF-10','orange',493,605,552,645);add('PF-9','orange',650,605,708,645);add('
 
 // seeded randomness so the demo looks the same on every load
 let seed=27;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
-const TOP=new Set(['BR-3','BR-4','BR-13','BR-15','PF-1','PF-6']);
+const TOP=new Set();
 // allocations from RJIF 2027 layout V1 (a | marks a line break on the map)
 const NAMES={'BR-1':'Inverness','BR-2':'IRYS','BR-5':'Tanika|Tech','BR-6':'Jewel|Casa','BR-9':'Aczet','BR-11':'IIG','BR-12':'Ashlyn','BR-14':'Alpha|ERP','BR-16':'Studex',
   'BR-23':'Atmosphere','BR-24':'Atmosphere','BR-17':'V-Designs','BR-30':'V-Designs','BR-28':'Swakrit Design','BR-29':'Swakrit Design',
