@@ -516,7 +516,7 @@ let seed=27;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/21474836
 const TOP=new Set();
 // allocations from RJIF 2027 layout V1 (a | marks a line break on the map)
 const NAMES={'BR-1':'Inverness','BR-2':'IRYS','BR-5':'Tanika|Tech','BR-6':'Jewel|Casa','BR-9':'Aczet','BR-11':'IIG','BR-12':'Ashlyn','BR-14':'Alpha|ERP','BR-16':'Studex',
-  'BR-23':'Atmosphere','BR-24':'Atmosphere','BR-17':'V-Designs','BR-30':'V-Designs','BR-28':'Swakrit Design','BR-29':'Swakrit Design',
+  'BR-23':'Atmosphere','BR-24':'Atmosphere','BR-17':'V-Designs','BR-30':'V-Designs','BR-28':'Swakrit|Design','BR-29':'Swakrit|Design',
   'PF-7':'De Beers','PF-8':'World Gold|Council','PF-9':'GIA','PF-3':'IAGES'};
 B.forEach(b=>{b.label=NAMES[b.id]||null;b.name=b.label?b.label.replace('|',' '):null;b.status=b.t==='orange'?'sponsor':b.name?'booked':'available';b.views=Math.round(4+rnd()*30+(TOP.has(b.id)?22:0));b.watching=0;b.top=TOP.has(b.id);});
 const byId=id=>B.find(b=>b.id===id);
@@ -640,8 +640,8 @@ B.forEach(b=>{
 let LBL=[];const lblG=el('g',{},svg);
 function drawLabels(){
   lblG.innerHTML='';LBL=[];const groups={};
-  B.forEach(b=>{if(b.label){(groups[b.label]=groups[b.label]||[]).push(b);b.num.setAttribute('display','none');}});
-  Object.entries(groups).forEach(([label,bs])=>{
+  B.forEach(b=>{if(b.label){(groups[b.id]=groups[b.id]||[]).push(b);b.num.setAttribute('display','none');}});
+  Object.values(groups).forEach(bs=>{const label=bs[0].label;
     const x1=Math.min(...bs.map(b=>b.bx)),y1=Math.min(...bs.map(b=>b.by)),x2=Math.max(...bs.map(b=>b.bx+b.bw)),y2=Math.max(...bs.map(b=>b.by+b.bh));
     const cx=(x1+x2)/2,cy=(y1+y2)/2,w=x2-x1,h=y2-y1,rot=h>w*1.15,long=(rot?h:w)-3,short=(rot?w:h)-2;
     const g=el('g',{class:'blabel'+(bs[0].t==='orange'?' sp':''),transform:rot?`rotate(-90 ${cx} ${cy})`:''},lblG);
